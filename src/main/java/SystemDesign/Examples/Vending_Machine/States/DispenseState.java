@@ -6,31 +6,44 @@ public class DispenseState implements VendingState {
 
     @Override
     public VendingState insertCoin(VendingMachine machine, int coin) {
-        return null;
+        System.out.println("Cannot insert coin while dispensing item! Returning coins: Rs." + coin);
+        return machine.getDispenseState();
     }
 
     @Override
     public VendingState selectItem(VendingMachine machine) {
-        return null;
+        System.out.println("Item already selected and dispensing!");
+        return machine.getDispenseState();
     }
 
     @Override
     public VendingState dispense(VendingMachine machine) {
-        return null;
+        machine.decrementItemCount();
+        System.out.println("Item dispensed!");
+
+        if (machine.getItemCount() > 0) {
+            return machine.getNoCoinState();
+        }
+        else {
+            System.out.println("No items left in stock!");
+            return machine.getSoldOutState();
+        }
+
     }
 
     @Override
     public VendingState returnCoin(VendingMachine machine) {
-        return null;
+        System.out.println("Cant return coins while dispensing item!");
+        return machine.getDispenseState();
     }
 
     @Override
     public VendingState refill(VendingMachine machine, int quantity) {
-        machine.setItemCount(quantity);
-        return this;
+        System.out.println("Cant refill in this state!");
+        return machine.getDispenseState();
     }
     @Override
-    public String getCurrentStateName(VendingMachine machine) {
+    public String getCurrentStateName() {
         return "Dispense State";
     }
 

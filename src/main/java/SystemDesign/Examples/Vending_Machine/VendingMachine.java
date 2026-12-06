@@ -9,25 +9,30 @@ public class VendingMachine {
     private int itemPrice;
     private int insertedCoins;
 
-    private VendingState noCoinState;
-    private VendingState hasCoinState;
-    private VendingState dispenseState;
-    private VendingState soldOutState;
+    private final VendingState noCoinState;
+    private final VendingState hasCoinState;
+    private final VendingState dispenseState;
+    private final VendingState soldOutState;
 
 
     public VendingMachine(int itemCount, int itemPrice) {
+        if (itemCount < 0 || itemPrice <= 0) {
+            throw new IllegalArgumentException("Invalid initial item count or price!");
+        }
+
         this.itemCount = itemCount;
         this.itemPrice = itemPrice;
         insertedCoins = 0;
-
-        // current State
-        currentState = (itemCount > 0) ? new NoCoinState() : new SoldOutState();
 
         // states
         this.noCoinState = new NoCoinState();
         this.hasCoinState = new HasCoinState();
         this.dispenseState = new DispenseState();
         this.soldOutState = new SoldOutState();
+
+
+        // current State
+        currentState = (itemCount > 0) ? this.noCoinState : this.soldOutState;
     }
 
     public VendingState getCurrentState() {
@@ -39,6 +44,12 @@ public class VendingMachine {
     }
     public void setItemCount(int itemCount) {
         this.itemCount = itemCount;
+    }
+    public void decrementItemCount() {
+        this.itemCount--;
+    }
+    public void addItems(int itemCount) {
+        this.itemCount += itemCount;
     }
 
     public int getItemPrice() {
@@ -100,14 +111,14 @@ public class VendingMachine {
     }
 
     public String getCurrentStateName() {
-        return currentState.getCurrentStateName(this);
+        return currentState.getCurrentStateName();
     }
 
     public void printStatus() {
         System.out.println("---- Vending Machine Status ----");
         System.out.println("Items Remaining : " + this.itemCount);
         System.out.println("Inserted coins : " + this.insertedCoins);
-        System.out.println("Current State : " + currentState.getCurrentStateName(this));
+        System.out.println("Current State : " + currentState.getCurrentStateName());
     }
 
 }

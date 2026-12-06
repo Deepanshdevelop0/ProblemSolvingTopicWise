@@ -6,31 +6,40 @@ public class SoldOutState implements VendingState {
 
     @Override
     public VendingState insertCoin(VendingMachine machine, int coin) {
-        return null;
+        System.out.println("Items sold out! Returning coins : Rs." + coin);
+        return machine.getSoldOutState();
     }
 
     @Override
     public VendingState selectItem(VendingMachine machine) {
-        return null;
+        System.out.println("Items sold out!");
+        return machine.getSoldOutState();
     }
 
     @Override
     public VendingState dispense(VendingMachine machine) {
-        return null;
+        System.out.println("Items sold out!");
+        return machine.getSoldOutState();
     }
 
     @Override
     public VendingState returnCoin(VendingMachine machine) {
-        return null;
+        System.out.println("Items sold out, No coins inserted!");
+        return machine.getSoldOutState();
     }
 
     @Override
     public VendingState refill(VendingMachine machine, int quantity) {
-        machine.setItemCount(quantity);
-        return this;
+        if (quantity <= 0) {
+            System.out.println("Cant refill quantity less than 1!");
+            return machine.getSoldOutState();
+        }
+        System.out.println("Refilling items!");
+        machine.addItems(quantity);
+        return machine.getNoCoinState();
     }
     @Override
-    public String getCurrentStateName(VendingMachine machine) {
+    public String getCurrentStateName() {
         return "Sold Out State";
     }
 

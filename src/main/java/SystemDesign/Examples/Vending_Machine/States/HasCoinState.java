@@ -6,6 +6,10 @@ public class HasCoinState implements VendingState {
 
     @Override
     public VendingState insertCoin(VendingMachine machine, int coin) {
+        if (coin <= 0) {
+            System.out.println("Coin value must be greater than 0");
+            return machine.getNoCoinState();
+        }
         machine.addCoins(coin);
         System.out.println("Additional coins inserted. New Balance: Rs." + machine.getInsertedCoins());
         return machine.getHasCoinState();
@@ -13,7 +17,29 @@ public class HasCoinState implements VendingState {
 
     @Override
     public VendingState selectItem(VendingMachine machine) {
-        return null;
+
+        if (machine.getItemCount() == 0) {
+            System.out.println("No items left! Returning coins, Rs." + machine.getInsertedCoins());
+            machine.setInsertedCoins(0);
+            return machine.getSoldOutState();
+        }
+
+        if (machine.getItemPrice() <= machine.getInsertedCoins()) {
+            System.out.println("Selected item worth : " + machine.getItemPrice());
+
+            int change = machine.getInsertedCoins() - machine.getItemPrice();
+            if (change > 0) {
+                System.out.println("Change returned : Rs." + change);
+            }
+
+            machine.setInsertedCoins(0);
+
+            return machine.getDispenseState();
+        }
+        else {
+            System.out.println("Insufficient funds! Need more: " + (machine.getItemPrice() - machine.getInsertedCoins()));
+            return machine.getHasCoinState();
+        }
     }
 
     @Override
@@ -26,7 +52,7 @@ public class HasCoinState implements VendingState {
     public VendingState returnCoin(VendingMachine machine) {
         System.out.println("Returned coins: Rs." + machine.getInsertedCoins());
         machine.setInsertedCoins(0);
-        return machine.getHasCoinState();
+        return machine.getNoCoinState();
     }
 
     @Override
@@ -36,7 +62,7 @@ public class HasCoinState implements VendingState {
     }
 
     @Override
-    public String getCurrentStateName(VendingMachine machine) {
+    public String getCurrentStateName() {
         return "Has Coin State";
     }
 

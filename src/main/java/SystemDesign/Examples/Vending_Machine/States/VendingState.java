@@ -11,6 +11,6 @@ public interface VendingState {
     VendingState returnCoin(VendingMachine machine);
     VendingState refill(VendingMachine machine, int refill);
 
-    String getCurrentStateName(VendingMachine machine);
+    String getCurrentStateName();
 
 }
