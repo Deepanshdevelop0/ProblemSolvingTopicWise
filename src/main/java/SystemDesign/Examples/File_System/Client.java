@@ -28,7 +28,6 @@ public class Client {
         root.add(user);
 
         // ops
-
         System.out.println("root ls : ");
         root.ls(1);
         System.out.println("-------- \n");
