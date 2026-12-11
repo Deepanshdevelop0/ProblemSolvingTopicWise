@@ -6,18 +6,25 @@ import java.util.Map;
 
 public class Inventory {
 
-    private Map<String, Slot> slotCodeToSlotMap;
+    private final Map<String, Slot> slotCodeToSlotMap;
 
     public Inventory(List<Slot> slotsList) {
-        if (slotCodeToSlotMap == null) {
-            slotCodeToSlotMap = new HashMap<>();
-        }
+        slotCodeToSlotMap = new HashMap<>();
         for (var slot : slotsList) {
             slotCodeToSlotMap.put(slot.getSlotCode(), slot);
         }
     }
 
-    public Map<String, Slot> getSlotCodeToSlotMap() {
+    private Map<String, Slot> getSlotCodeToSlotMap() {
         return slotCodeToSlotMap;
     }
+
+    public Slot getSlot(String slotCode) {
+        if (!slotCodeToSlotMap.containsKey(slotCode)) {
+            throw new IllegalArgumentException("Invalid slotCode!");
+        }
+        return slotCodeToSlotMap.get(slotCode);
+    }
+
+
 }

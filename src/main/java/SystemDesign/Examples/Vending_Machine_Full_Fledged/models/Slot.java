@@ -1,5 +1,7 @@
 package SystemDesign.Examples.Vending_Machine_Full_Fledged.models;
 
+import SystemDesign.Examples.Vending_Machine_Full_Fledged.Exceptions.OutOfStockException;
+
 public class Slot {
 
     private String slotCode;
@@ -21,7 +23,26 @@ public class Slot {
         return product;
     }
 
+    public void setProduct(Product product) {
+        this.product = product;
+    }
+
     public int getQuantity() {
         return quantity;
     }
+
+    public void decrementQuantity() {
+        if (quantity <= 0) {
+            throw new OutOfStockException("Slot " + slotCode + " is out of stock!");
+        }
+        quantity--;
+    }
+
+    public void addQuantity(int quantity) {
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Quantity must be greater than 0!");
+        }
+        this.quantity += quantity;
+    }
+
 }

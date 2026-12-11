@@ -15,7 +15,7 @@ public interface VendingMachineState {
     // admin operations
     VendingMachineState restockProduct(VendingMachine vm, String slotCode, Product product, int quantity);
     VendingMachineState collectCash(VendingMachine vm);
-    VendingMachineState enterMaintainance(VendingMachine vm);
+    VendingMachineState enterMaintainance(VendingMachine vm, String pin);
     VendingMachineState exitMaintainance(VendingMachine vm);
 
 }
