@@ -50,7 +50,7 @@ public class DispenseState implements VendingMachineState {
 
         StringBuilder sb = new StringBuilder("Dispensed selected item in " + slot.getSlotCode() + " slot.");
         if (changeToReturn > 0) {
-            sb.append(" Returning the amount left : ").append(changeCoins);
+            sb.append(" Returning the amount left : ").append(changeCoins).append(": " + changeToReturn);
         }
         System.out.println(sb);
 

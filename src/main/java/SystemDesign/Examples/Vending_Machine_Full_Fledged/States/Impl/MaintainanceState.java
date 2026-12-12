@@ -40,6 +40,13 @@ public class MaintainanceState implements VendingMachineState {
     @Override
     public VendingMachineState restockProduct(VendingMachine vm, String slotCode, Product product, int quantity) {
         Slot slot = vm.getInventory().getSlot(slotCode);
+        if (product == null) {
+            throw new IllegalArgumentException("Product can't be null!");
+        }
+        if (slot.getQuantity() > 0 && !product.getCode().equals(slot.getProduct().getCode())) {
+            System.out.println("Can't add multiple products in same slot!");
+            return vm.getMaintainanceState();
+        }
         slot.setProduct(product);
         slot.addQuantity(quantity);
         return vm.getMaintainanceState();

@@ -26,5 +26,15 @@ public class Inventory {
         return slotCodeToSlotMap.get(slotCode);
     }
 
+    public void auditInventory() {
+        if (slotCodeToSlotMap.isEmpty()) {
+            System.out.println("No Slot is found!");
+            return;
+        }
+        for (Slot slot : slotCodeToSlotMap.values()) {
+            System.out.println("slotCode : " + slot.getSlotCode() + " contains " + slot.getQuantity() + " quantity!");
+        }
+    }
+
 
 }

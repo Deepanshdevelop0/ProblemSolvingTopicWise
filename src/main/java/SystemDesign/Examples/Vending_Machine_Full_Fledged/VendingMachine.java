@@ -11,6 +11,7 @@ import SystemDesign.Examples.Vending_Machine_Full_Fledged.models.Inventory;
 import SystemDesign.Examples.Vending_Machine_Full_Fledged.models.Product;
 import SystemDesign.Examples.Vending_Machine_Full_Fledged.models.Slot;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -22,6 +23,7 @@ public class VendingMachine {
     private final VendingMachineState hasCoinState;
     private final VendingMachineState dispenseState;
     private final VendingMachineState maintainanceState;
+
 
 
     // Ops related
@@ -75,12 +77,9 @@ public class VendingMachine {
         return totalInsertedCoinValue;
     }
 
-    public void setTotalInsertedCoinValue(int totalInsertedCoinValue) {
-        this.totalInsertedCoinValue = totalInsertedCoinValue;
-    }
 
     public Map<Coin, Integer> getInsertedDenomination() {
-        return insertedDenomination;
+        return Collections.unmodifiableMap(insertedDenomination);
     }
 
     public Slot getSelectedSlot() {
@@ -91,9 +90,9 @@ public class VendingMachine {
         this.selectedSlot = selectedSlot;
     }
 
-    public VendingMachineState getCurrentState() {
-        return currentState;
-    }
+//    public VendingMachineState getCurrentState() {
+//        return currentState;
+//    }
 
     public CoinInventory getCoinInventory() {
         return coinInventory;
@@ -155,8 +154,8 @@ public class VendingMachine {
 
     public void exitCurrentTransaction() {
         // reset inserted coins and selected slot
-        getInsertedDenomination().clear();
-        setTotalInsertedCoinValue(0);
+        this.insertedDenomination.clear();
+        this.totalInsertedCoinValue = 0;
         setSelectedSlot(null);
     }
 
