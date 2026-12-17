@@ -4,6 +4,22 @@ import java.util.Arrays;
 
 public class Valid_Prefix_Sum_Rearrangement {
 
+    /**
+     * 1. Brute Force Approach (Backtracking / Permutations):
+     * - Idea: Try all permutations while tracking currSum; prune immediately if currSum + nums[i] == k.
+     * - Time: O(N * N!) — up to N! recursive calls, each scanning all N elements (including used[i] checks).
+     * - Space: O(N) — recursion stack depth N + used[] + res[] (reused across branches).
+     *
+     * -----------------------------------------------
+     *
+     * 2. Optimal Approach (Greedy In-Place Swap):
+     * - Key Insight: Since nums[i] >= 1, prefix sums strictly increase and can hit k at most once.
+     *   Whenever sum + nums[i] == k, swap nums[i] with any later distinct element (monotonic pointer j).
+     *   If Pass 1 fails (identical suffix), swap any element != nums[n - 1] to the end and run Pass 2.
+     * - Time: O(N) — at most two linear passes.
+     * - Space: O(1) extra space (modifies nums in-place).
+     */
+
     public static void main(String[] args) {
 
         Valid_Prefix_Sum_Rearrangement classObj = new Valid_Prefix_Sum_Rearrangement();
@@ -16,20 +32,61 @@ public class Valid_Prefix_Sum_Rearrangement {
         int[] nums1 = new int[]{1, 1, 1, 2, 2};
         long k1 = 5;
 
-        for (int i : classObj.rearrangeArray(nums1, k1)) {
+        // Edge case 3
+        int[] nums2 = new int[]{1, 1, 1, 2};
+        long k2 = 5;
+
+        for (int i : classObj.rearrangeArray(nums2, k2)) {
             System.out.print(i + ", ");
         }
     }
 
+    /* Brute Force Solution */
+    public int[] rearrangeArray(int[] nums, long k) {
+        int n = nums.length;
+        boolean[] used = new boolean[n];
+        int[] res = new int[n];
+
+        if (backtrack(nums, k, n, 0, 0L,  res, used)) {
+            return res;
+        }
+
+        return new int[0];
+    }
+
+    private boolean backtrack(int[] nums, long k, int n, int indx, long currSum, int[] res, boolean[] used) {
+        if (indx == n) {
+            return true;
+        }
+
+        for (int i = 0; i < n; i++) {
+            if (used[i]) continue;
+
+            if (currSum + nums[i] == k) continue;
+
+            used[i] = true;
+            res[indx] = nums[i];
+
+            if (backtrack(nums, k, n, indx+1, currSum + nums[i], res, used)) {
+                return true;
+            }
+
+            used[i] = false;
+        }
+
+        return false;
+    }
+
 
     /**
+     * Optimal Solution
      * Time: O(N) — at most two linear passes.
      * Space: O(1) extra space (modifies nums in-place).
      * --
      * Key insight: Since all nums[i] >= 1, prefix sums strictly increase and can hit k at most once.
      * Whenever sum + nums[i] == k, swapping nums[i] with any later distinct element fixes that index.
      */
-    public int[] rearrangeArray(int[] nums, long k) {
+    public int[] rearrangeArrayOptimal(int[] nums, long k) {
 
         long sum = 0;
         int n = nums.length;
